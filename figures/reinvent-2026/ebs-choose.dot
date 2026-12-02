@@ -1,0 +1,20 @@
+digraph ebs {
+  graph [rankdir=TB, fontname="Noto Sans CJK JP", nodesep=0.5, ranksep=0.55, bgcolor="white", pad=0.3];
+  node  [fontname="Noto Sans CJK JP", fontsize=20, penwidth=2, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#5b6b7b", margin="0.22,0.12"];
+  edge  [fontname="Noto Sans CJK JP", fontsize=18, arrowsize=1.1, penwidth=2, color="#5b6b7b", fontcolor="#33414f"];
+  start [label="今使っている gp3 を\ngp3a にするか", fillcolor="#e8eef7", color="#3f5f8f"];
+  q1 [label="プロビジョニングサイズが\n250 GiB 未満", shape=diamond, style="filled", margin="0.05,0.05"];
+  q2 [label="プロビジョニングサイズが\n1.5 TiB 超", shape=diamond, style="filled", margin="0.05,0.05"];
+  q3 [label="未使用の領域が\n250 GiB 超", shape=diamond, style="filled", margin="0.05,0.05"];
+  gp3 [label="gp3 のままにする", fillcolor="#f7ece8", color="#b04a2b"];
+  gp3a [label="gp3a を選ぶ", fillcolor="#e8f0e8", color="#3f7f5f"];
+  start -> q1;
+  q1 -> gp3 [label="はい"];
+  q1 -> q2 [label="いいえ"];
+  q2 -> gp3a [label="はい"];
+  q2 -> q3 [label="いいえ"];
+  q3 -> gp3a [label="はい"];
+  q3 -> gp3 [label="いいえ"];
+  io [label="io2 を使っている場合は\nio2a にするだけでよい\n(同じ構成なら io2a は常に同額以下)", fillcolor="#efe8f7", color="#6b4fa0"];
+  gp3 -> io [style=invis];
+}

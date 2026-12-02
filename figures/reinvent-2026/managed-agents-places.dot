@@ -1,0 +1,23 @@
+digraph cma {
+  graph [rankdir=LR, fontname="Noto Sans CJK JP", nodesep=0.45, ranksep=0.9, bgcolor="white", pad=0.3, compound=true];
+  node  [fontname="Noto Sans CJK JP", fontsize=20, penwidth=2, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#5b6b7b", margin="0.22,0.12"];
+  edge  [fontname="Noto Sans CJK JP", fontsize=17, arrowsize=1.1, penwidth=2, color="#5b6b7b", fontcolor="#33414f"];
+  app [label="ユーザのアプリケーション", fillcolor="#e8eef7", color="#3f5f8f"];
+  subgraph cluster_aws {
+    label="AWS が運用する側 (Amazon Bedrock)"; fontname="Noto Sans CJK JP"; fontsize=19; style="rounded"; color="#3f7f5f"; penwidth=2;
+    loop [label="エージェントループ", fillcolor="#e8f0e8", color="#3f7f5f"];
+    hist [label="セッション履歴\n(削除するまで保存)", fillcolor="#e8f0e8", color="#3f7f5f"];
+    model [label="モデルの推論\n(Claude)", fillcolor="#e8f0e8", color="#3f7f5f"];
+  }
+  subgraph cluster_user {
+    label="ユーザの AWS アカウント側"; fontname="Noto Sans CJK JP"; fontsize=19; style="rounded"; color="#b04a2b"; penwidth=2;
+    runner [label="ツールの実行\nbash とファイル操作\n(AgentCore Runtime のコンテナ\nまたは自前のマシン)", fillcolor="#f7ece8", color="#b04a2b"];
+    gw [label="AgentCore Gateway\nと、その先の MCP ツール", fillcolor="#f7ece8", color="#b04a2b"];
+  }
+  app -> loop [label="SigV4 で署名した\nリクエスト"];
+  loop -> model;
+  loop -> hist [dir=both];
+  loop -> runner [label="ツール呼び出し"];
+  runner -> loop [label="結果\n(読んだファイルの中身を含む)", style=dashed];
+  loop -> gw [label="MCP ツールの呼び出し"];
+}
